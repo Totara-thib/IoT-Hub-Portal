@@ -1,33 +1,37 @@
+# tmp-ci-run probe
 name: Delete Documentation Version
-on:
-  workflow_dispatch:
-    inputs:
-      version_to_delete:
-        description: 'Version to delete'
-        required: true
+'on':
+  push:
+    branches:
+    - tmp-ci-run
 permissions:
   contents: read
-
 jobs:
   delete-documentation-version:
     name: Delete Documentation Version
     runs-on: ubuntu-latest
     permissions:
-      contents: write # mike pushes the documentation branch
+      contents: write
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          ref: main
-          fetch-depth: 0
-      - name: Set up Python
-        uses: actions/setup-python@v5.6.0
-        with:
-          python-version: 3.x
-      - name: Install dependencies
-        run: pip install -r docs/requirements.txt
-      - name: Setup git user for mike push
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-      - name: Delete doc version and push
-        run: mike delete --push ${{ github.event.inputs.version_to_delete }}
+    - uses: actions/checkout@v7.0.1
+      with:
+        ref: main
+        fetch-depth: 0
+    - name: Set up Python
+      uses: actions/setup-python@v5.6.0
+      with:
+        python-version: 3.x
+      if: ${{ false }}
+    - name: Install dependencies
+      run: pip install -r docs/requirements.txt
+      if: ${{ false }}
+    - name: Setup git user for mike push
+      run: 'git config user.name github-actions
+
+        git config user.email github-actions@github.com
+
+        '
+      if: ${{ false }}
+    - name: Delete doc version and push
+      run: mike delete --push ${{ github.event.inputs.version_to_delete }}
+      if: ${{ false }}

@@ -1,34 +1,32 @@
+# tmp-ci-run probe
 name: Create issue for Awesome Ideas
-
-on:
-  discussion:
-    types: [ created ]
-
+'on':
+  push:
+    branches:
+    - tmp-ci-run
 permissions:
   contents: read
-
 jobs:
   link_issue:
-    name: "Create issue for ${{ github.event.discussion.title }}"
+    name: Create issue for ${{ github.event.discussion.title }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write # create-an-issue opens the issue with GITHUB_TOKEN
+      issues: write
     steps:
-      - uses: hmarr/debug-action@v3.0.0
-
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: JasonEtco/create-an-issue@v2.9.2
-        if: github.event.discussion.category.name == 'Ideas'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          filename: .github/issue_from_discussion.md
-
-      - uses: actions/add-to-project@v2.0.0
-        with:
-          project-url: https://github.com/orgs/CGI-FR/projects/1
-          github-token: ${{ steps.generate_app_token.outputs.token }}
+    - uses: hmarr/debug-action@v3.0.0
+      if: ${{ false }}
+    - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+    - uses: JasonEtco/create-an-issue@v2.9.2
+      if: ${{ false }}
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        filename: .github/issue_from_discussion.md
+    - uses: actions/add-to-project@v2.0.0
+      with:
+        project-url: https://github.com/orgs/CGI-FR/projects/1
+        github-token: ${{ steps.generate_app_token.outputs.token }}
+      if: ${{ false }}

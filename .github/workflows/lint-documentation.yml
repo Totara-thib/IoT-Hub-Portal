@@ -1,20 +1,18 @@
+# tmp-ci-run probe
 name: Lint Documentation
-on:
-  pull_request:
-    branches: [ main ]
-    paths:
-      - 'docs/**'
-  workflow_dispatch:
+'on':
+  push:
+    branches:
+    - tmp-ci-run
 permissions:
   contents: read
-
 jobs:
   lint-documentation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - uses: DavidAnson/markdownlint-cli2-action@v22.0.0
-        with:
-          globs: 'docs/**/*.md'
+    - uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+    - uses: DavidAnson/markdownlint-cli2-action@v22.0.0
+      with:
+        globs: docs/**/*.md
